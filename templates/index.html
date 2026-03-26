@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NACOS Dues Payment Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__brand">
+        <img src="{{ url_for('static', filename='images/nacos_logo.png') }}" alt="NACOS Logo" class="navbar__logo" />
+        <div>
+          <span class="navbar__title">NACOS</span>
+          <span class="navbar__sub">Dues Portal</span>
+        </div>
+      </div>
+      <div class="badge badge--secure">🔒 Secured by Akathon </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="main">
+    <section class="hero container">
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert alert--{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <div class="hero__text">
+        <div class="pill">● 2025/2026 Session Now Open</div>
+        <h1 class="hero__heading">
+          Pay Your NACOS Dues<br />
+          <span class="hero__highlight">Fast &amp; Securely</span>
+        </h1>
+        <p class="hero__sub">
+          Enter your Matriculation Number below to verify your details
+          and proceed with the <strong>₦3000.00</strong> session payment.
+        </p>
+      </div>
+
+      <form class="search-form" action="{{ url_for('search') }}" method="POST" id="searchForm">
+        <div class="search-form__group">
+          <div class="input-wrap">
+            <span class="input-icon">🔍</span>
+            <input
+              type="text"
+              name="matric_number"
+              id="matricInput"
+              class="input"
+              placeholder="Enter Matric Number (e.g. PLASU/2023/FNAS/0150)"
+              required
+              autocomplete="off"
+            />
+          </div>
+          <button type="submit" class="btn btn--primary" id="searchBtn">
+            <span class="btn__text">Lookup Student</span>
+            <span class="btn__loader hidden">Searching…</span>
+          </button>
+        </div>
+      </form>
+
+      
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© {{ now.year if now else 2026 }} PLASU Computer Science Students. All rights reserved.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

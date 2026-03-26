@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ student.name }} — NACOS Dues</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="{{ url_for('index') }}" class="navbar__brand">
+        <img src="{{ url_for('static', filename='images/nacos_logo.png') }}" alt="NACOS Logo" class="navbar__logo" />
+        <div>
+          <span class="navbar__title">NACOS</span>
+          <span class="navbar__sub">Dues Portal</span>
+        </div>
+      </a>
+      <div class="badge badge--secure">🔒 Secure Payment</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container page-narrow">
+
+      <a href="{{ url_for('index') }}" class="back-link">← Back to Search</a>
+
+      <!-- STUDENT CARD -->
+      <div class="card student-card">
+        <div class="student-card__header">
+          <div class="avatar">{{ student.name[0] }}</div>
+          <div class="student-card__info">
+            <h2 class="student-card__name">{{ student.name }}</h2>
+            <div class="student-card__meta">
+              <span class="tag">{{ student.matric_number }}</span>
+              <span class="tag">{{ student.department }}</span>
+              <span class="tag tag--level">Level {{ student.level }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-card__body">
+
+          {% if payment %}
+            <!-- ALREADY PAID -->
+            <div class="paid-state">
+              <div class="paid-state__icon">✅</div>
+              <h3 class="paid-state__title">Dues Already Paid!</h3>
+              <p class="paid-state__sub">
+                Your NACOS dues for this session have been successfully cleared.
+              </p>
+
+              <!-- ✅ FIXED LINKS -->
+              <a href="{{ url_for('receipt_page', reference=payment.reference) }}" class="btn btn--primary">
+                View Receipt
+              </a>
+
+              <a href="{{ url_for('download_receipt', reference=payment.reference) }}" 
+                 class="btn btn--outline" 
+                 style="margin-left:12px;">
+                ⬇ Download PDF
+              </a>
+            </div>
+
+          {% else %}
+            <!-- PAYMENT FORM -->
+            <form action="{{ url_for('pay', matric_number=student.matric_number) }}" method="POST" id="payForm">
+              <div class="amount-row">
+                <div>
+                  <p class="amount-label">PAYMENT AMOUNT</p>
+                  <p class="amount-value">₦3000.00</p>
+                </div>
+                <div class="session-badge">Session 25/26</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="emailInput">Email Address for Receipt</label>
+                <div class="input-wrap">
+                  <span class="input-icon">✉️</span>
+                  <input
+                    type="email"
+                    name="email"
+                    id="emailInput"
+                    class="input"
+                    placeholder="student@example.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--full" id="payBtn">
+                <span class="btn__text">Proceed to Pay →</span>
+                <span class="btn__loader hidden">Redirecting to Paystack…</span>
+              </button>
+
+              <p class="secure-note">💳 Secured by Paystack</p>
+            </form>
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© PLASU Computer Science Students. All rights reserved.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

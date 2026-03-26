@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Receipt — {{ payment.receipt_number }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="{{ url_for('index') }}" class="navbar__brand">
+        <img src="{{ url_for('static', filename='images/nacos_logo.png') }}" alt="NACOS Logo" class="navbar__logo" />
+        <div>
+          <span class="navbar__title">NACOS</span>
+          <span class="navbar__sub">Dues Portal</span>
+        </div>
+      </a>
+      <div class="badge badge--secure">🔒 Secure Payment</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container page-narrow">
+
+      <!-- SUCCESS BANNER -->
+      <div class="success-banner">
+        <div class="success-banner__icon">✅</div>
+        <h2 class="success-banner__title">Payment Successful!</h2>
+        <p class="success-banner__sub">Thank you for paying your NACOS dues.</p>
+      </div>
+
+      <!-- RECEIPT CARD -->
+      <div class="card receipt-card">
+        <div class="receipt-card__header">
+          <h3>Transaction Details</h3>
+          <span class="confirmed-badge">✓ Confirmed</span>
+        </div>
+
+        <div class="receipt-rows">
+          <div class="receipt-row">
+            <span class="receipt-row__label">Receipt Number</span>
+            <span class="receipt-row__value mono">{{ payment.receipt_number }}</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-row__label">Student Name</span>
+            <span class="receipt-row__value">{{ payment.name }}</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-row__label">Matric Number</span>
+            <span class="receipt-row__value mono">{{ payment.matric_number }}</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-row__label">Department</span>
+            <span class="receipt-row__value">{{ payment.department }}</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-row__label">Amount Paid</span>
+            <span class="receipt-row__value amount">₦{{ "%.2f"|format(payment.amount / 100) }}</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-row__label">Reference</span>
+            <span class="receipt-row__value mono small">{{ payment.reference }}</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-row__label">Payment Date</span>
+            <span class="receipt-row__value">{{ payment.payment_date }}</span>
+          </div>
+        </div>
+
+        <div class="receipt-card__actions">
+          <a href="{{ url_for('index') }}" class="btn btn--outline">← Back to Home</a>
+          <a href="{{ url_for('download_receipt', matric_number=payment.matric_number) }}" class="btn btn--primary">
+            ⬇ Download PDF Receipt
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Nigerian Association of Computer Science Students. All rights reserved.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
